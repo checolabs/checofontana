@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checo Fontana — Can I run X Miles?</title>
+  <meta name="description" content="Checo Fontana — Can I run X Miles?">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800;900&family=Inter:wght@400;500&display=swap">
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: #0a0a0a; }
+    body { font-family: Inter, system-ui, sans-serif; color: #fff; }
+
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      min-height: 100svh;
+      overflow: hidden;
+      background: #0a0a0a;
+    }
+    .hero__bg {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: 60% 30%;
+      filter: grayscale(1) contrast(1.05);
+    }
+    .hero__shade {
+      position: absolute; inset: 0;
+      background: linear-gradient(90deg,
+        rgba(6,6,6,0.88) 0%,
+        rgba(6,6,6,0.6) 40%,
+        rgba(6,6,6,0.1) 75%);
+    }
+    .hero__content {
+      position: relative;
+      min-height: 100vh;
+      min-height: 100svh;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 48px clamp(24px, 6vw, 80px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      font-family: Archivo, sans-serif; font-weight: 800;
+      font-size: 15px; letter-spacing: 0.18em; text-transform: uppercase;
+      color: #e9e6e1;
+    }
+    .brand__dot { width: 10px; height: 10px; border-radius: 50%; background: #fff; }
+    .headline { display: flex; flex-direction: column; gap: 20px; padding-bottom: 24px; }
+    h1 {
+      margin: 0;
+      font-family: Archivo, sans-serif; font-weight: 900;
+      font-size: clamp(56px, 10vw, 148px);
+      line-height: 0.9; letter-spacing: -0.03em; text-transform: uppercase;
+    }
+    .subtitle {
+      margin: 0;
+      font-family: Archivo, sans-serif; font-weight: 500;
+      font-size: clamp(24px, 3.2vw, 44px); line-height: 1.15;
+      color: #d4d4d4;
+    }
+    @media (max-width: 640px) {
+      .hero__shade { background: linear-gradient(0deg, rgba(6,6,6,0.9) 0%, rgba(6,6,6,0.5) 50%, rgba(6,6,6,0.2) 100%); }
+    }
+  </style>
+</head>
+<body>
+  <main class="hero">
+    <img class="hero__bg" src="runner.jpg" alt="">
+    <div class="hero__shade" aria-hidden="true"></div>
+    <div class="hero__content">
+      <div class="brand"><span class="brand__dot" aria-hidden="true"></span><span>Checo Fontana</span></div>
+      <div class="headline">
+        <h1>Checo<br>Fontana</h1>
+        <p class="subtitle">Can I run X Miles?</p>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
