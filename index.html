@@ -3,48 +3,81 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Checo Fontana — Can I run X Miles?</title>
-  <meta name="description" content="Checo Fontana — Can I run X Miles?">
+  <title>Checo Fontana — Can I run 14 Miles?</title>
+  <meta name="description" content="Checo Fontana — one more mile at a time.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800;900&family=Inter:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500&display=swap">
+
+  <!-- ============================================================
+       UPDATE THIS NUMBER after each new longest run.
+       Everything else (checkmarks, the next goal, the faded mile
+       above it, and the title) updates from it automatically.
+       ============================================================ -->
+  <script>
+    const MILES_RUN   = 13;
+    const STRAVA_URL  = "https://www.strava.com/athletes/YOUR-ID";   // <- your Strava profile link
+    const YOUTUBE_URL = "https://www.youtube.com/@YOUR-CHANNEL";     // <- your YouTube channel link
+  </script>
+
   <style>
     * { box-sizing: border-box; }
-    html, body { margin: 0; height: 100%; background: #0a0a0a; }
+    html, body { margin: 0; background: #0a0a0a; }
     body { font-family: Inter, system-ui, sans-serif; color: #fff; }
 
-    .hero {
-      position: relative;
-      min-height: 100vh;
-      min-height: 100svh;
-      overflow: hidden;
-      background: #0a0a0a;
-    }
+    .hero { position: relative; min-height: 100vh; min-height: 100svh; overflow: hidden; background: #0a0a0a; }
     .hero__bg {
-      position: absolute; inset: 0;
-      width: 100%; height: 100%;
-      object-fit: cover;
-      object-position: 60% 30%;
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; object-position: 60% 30%;
       filter: grayscale(1) contrast(1.05);
     }
     .hero__shade {
       position: absolute; inset: 0;
       background: linear-gradient(90deg,
-        rgba(6,6,6,0.88) 0%,
-        rgba(6,6,6,0.6) 40%,
-        rgba(6,6,6,0.1) 75%);
+        rgba(6,6,6,0.88) 0%, rgba(6,6,6,0.55) 40%,
+        rgba(6,6,6,0.35) 62%, rgba(6,6,6,0.72) 100%);
     }
     .hero__content {
       position: relative;
-      min-height: 100vh;
-      min-height: 100svh;
-      max-width: 1280px;
-      margin: 0 auto;
+      min-height: 100vh; min-height: 100svh;
+      max-width: 1280px; margin: 0 auto;
       padding: 48px clamp(24px, 6vw, 80px);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-rows: auto 1fr;
+      column-gap: 48px; row-gap: 32px;
     }
+
+    .topbar {
+      grid-column: 1 / -1;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .social { display: flex; gap: 8px; }
+    .social a {
+      display: inline-flex; align-items: center; gap: 8px;
+      min-height: 44px; padding: 0 16px; border-radius: 999px;
+      font-family: Archivo, sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 0.04em;
+      color: #fff; text-decoration: none;
+      background: rgba(10,10,10,0.45); border: 1px solid rgba(255,255,255,0.35);
+      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+      transition: background .15s, border-color .15s;
+    }
+    .social a:hover { background: rgba(255,255,255,0.14); border-color: #fff; }
+    .social svg, .cta svg { width: 18px; height: 18px; flex: none; }
+
+    .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+    .cta a {
+      display: inline-flex; align-items: center; gap: 10px;
+      min-height: 52px; padding: 0 24px; border-radius: 999px;
+      font-family: Archivo, sans-serif; font-weight: 800; font-size: 16px; letter-spacing: 0.02em;
+      text-decoration: none; transition: transform .15s, background .15s;
+    }
+    .cta a:hover { transform: translateY(-1px); }
+    .cta__primary { background: #fff; color: #0a0a0a; }
+    .cta__primary:hover { background: #e6e6e6; }
+    .cta__secondary { color: #fff; border: 1.5px solid rgba(255,255,255,0.7); background: rgba(10,10,10,0.35); }
+    .cta__secondary:hover { background: rgba(255,255,255,0.12); }
+
     .brand {
       display: flex; align-items: center; gap: 10px;
       font-family: Archivo, sans-serif; font-weight: 800;
@@ -52,11 +85,12 @@
       color: #e9e6e1;
     }
     .brand__dot { width: 10px; height: 10px; border-radius: 50%; background: #fff; }
-    .headline { display: flex; flex-direction: column; gap: 20px; padding-bottom: 24px; }
+
+    .headline { align-self: end; display: flex; flex-direction: column; gap: 20px; padding-bottom: 8px; }
     h1 {
       margin: 0;
       font-family: Archivo, sans-serif; font-weight: 900;
-      font-size: clamp(56px, 10vw, 148px);
+      font-size: clamp(56px, 9vw, 148px);
       line-height: 0.9; letter-spacing: -0.03em; text-transform: uppercase;
     }
     .subtitle {
@@ -65,8 +99,72 @@
       font-size: clamp(24px, 3.2vw, 44px); line-height: 1.15;
       color: #d4d4d4;
     }
-    @media (max-width: 640px) {
-      .hero__shade { background: linear-gradient(0deg, rgba(6,6,6,0.9) 0%, rgba(6,6,6,0.5) 50%, rgba(6,6,6,0.2) 100%); }
+    .subtitle strong { color: #fff; font-weight: 800; }
+
+    /* ---------- Mile ladder ---------- */
+    .ladder {
+      align-self: end;
+      position: relative;
+      list-style: none; margin: 0; padding: 0 0 8px;
+      display: flex; flex-direction: column; gap: 6px;
+      min-width: 190px;
+    }
+    /* thin rail connecting the boxes */
+    .ladder::before {
+      content: ""; position: absolute;
+      left: 13px; top: 20px; bottom: 28px; width: 2px;
+      background: rgba(255,255,255,0.22);
+    }
+    .mile {
+      position: relative;
+      display: flex; align-items: center; gap: 18px;
+      height: 40px;
+      font-family: Archivo, sans-serif; font-weight: 700;
+      font-size: 20px; letter-spacing: 0.02em;
+      color: #fff;
+    }
+    .box {
+      flex: none; position: relative;
+      width: 28px; height: 28px; border-radius: 6px;
+      display: grid; place-items: center;
+    }
+    .mile--done .box { background: #fff; }
+    .mile--done .box svg { width: 18px; height: 18px; }
+    .mile--done .label { color: #ececec; }
+
+    .mile--next .box {
+      background: #0a0a0a;
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 5px rgba(255,255,255,0.14), 0 0 22px rgba(255,255,255,0.35);
+    }
+    .mile--next .label { font-weight: 900; font-size: 24px; }
+    .mile--next .tag {
+      font-family: Inter, sans-serif; font-weight: 500;
+      font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;
+      padding: 4px 8px; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.55); color: #fff;
+    }
+
+    .mile--later { opacity: 0.35; }
+    .mile--later .box { background: #0a0a0a; border: 2px dashed #fff; }
+
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; overflow: hidden;
+      clip: rect(0 0 0 0); white-space: nowrap;
+    }
+
+    /* ---------- Phone: ladder goes under the title ---------- */
+    @media (max-width: 800px) {
+      .hero__content { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto; min-height: auto; }
+      .headline { min-height: 70svh; justify-content: flex-end; }
+      .social a span { display: none; }
+      .social a { padding: 0; width: 44px; justify-content: center; }
+      .ladder { align-self: start; margin-top: 16px; padding-bottom: 32px; }
+      .ladder::before { bottom: 52px; }
+      .hero__shade {
+        background: linear-gradient(180deg,
+          rgba(6,6,6,0.35) 0%, rgba(6,6,6,0.7) 35%, rgba(6,6,6,0.88) 60%, rgba(6,6,6,0.95) 100%);
+      }
     }
   </style>
 </head>
@@ -74,13 +172,54 @@
   <main class="hero">
     <img class="hero__bg" src="runner.jpg" alt="">
     <div class="hero__shade" aria-hidden="true"></div>
+
     <div class="hero__content">
-      <div class="brand"><span class="brand__dot" aria-hidden="true"></span><span>Checo Fontana</span></div>
+      <div class="topbar">
+        <div class="brand"><span class="brand__dot" aria-hidden="true"></span><span>Checo Fontana</span></div>
+        <nav class="social" aria-label="Follow">
+          <a class="js-strava" href="#" target="_blank" rel="noopener" aria-label="Strava"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg><span>Strava</span></a>
+          <a class="js-youtube" href="#" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M10 8.5v7l6-3.5z" fill="currentColor"/></svg><span>YouTube</span></a>
+        </nav>
+      </div>
+
       <div class="headline">
         <h1>Checo<br>Fontana</h1>
-        <p class="subtitle">Can I run X Miles?</p>
+        <p class="subtitle">Can I run <strong id="next-miles">14</strong> Miles?</p>
+        <div class="cta">
+          <a class="cta__primary js-strava" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>Follow on Strava</a>
+          <a class="cta__secondary js-youtube" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M10 8.5v7l6-3.5z" fill="currentColor"/></svg>Watch on YouTube</a>
+        </div>
       </div>
+
+      <ol class="ladder" id="ladder" aria-label="Miles run so far"></ol>
     </div>
   </main>
+
+  <script>
+    (function () {
+      var run = Math.max(0, Math.floor(MILES_RUN));
+      var next = run + 1;
+      var later = run + 2;
+      var check = '<svg viewBox="0 0 24 24" fill="none" stroke="#0a0a0a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+      var rows = [];
+
+      for (var m = later; m >= 1; m--) {
+        if (m === later) {
+          rows.push('<li class="mile mile--later"><span class="box" aria-hidden="true"></span><span class="label">' + m + ' mi</span><span class="sr-only">— later goal</span></li>');
+        } else if (m === next) {
+          rows.push('<li class="mile mile--next"><span class="box" aria-hidden="true"></span><span class="label">' + m + ' mi</span><span class="tag">Next</span></li>');
+        } else {
+          rows.push('<li class="mile mile--done"><span class="box">' + check + '</span><span class="label">' + m + ' mi</span><span class="sr-only">— done</span></li>');
+        }
+      }
+
+      document.querySelectorAll('.js-strava').forEach(function (a) { a.href = STRAVA_URL; });
+      document.querySelectorAll('.js-youtube').forEach(function (a) { a.href = YOUTUBE_URL; });
+
+      document.getElementById('ladder').innerHTML = rows.join('');
+      document.getElementById('next-miles').textContent = next;
+      document.title = 'Checo Fontana — Can I run ' + next + ' Miles?';
+    })();
+  </script>
 </body>
 </html>
